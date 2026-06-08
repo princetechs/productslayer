@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Productslayer — Send a product. Get an ad that slays.</title>
+<meta name="description" content="Productslayer is an AI-native creative studio for local businesses in India and the US. Realistic product ads, AI video, posters, and Instagram campaigns — shipped in 48 hours." />
+<meta property="og:title" content="Productslayer — Send a product. Get an ad that slays." />
+<meta property="og:description" content="AI creative studio for local brands in India and the US. Product ads, video, posters, Instagram — global quality, local price." />
+<meta property="og:type" content="website" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: {
+          sans: ['Inter', 'system-ui', 'sans-serif'],
+          display: ['Space Grotesk', 'Inter', 'sans-serif'],
+        },
+        colors: {
+          ink: '#0a0a0a',
+          panel: '#111114',
+          line: '#1f1f24',
+          cream: '#f4f0e8',
+          slay: '#e5322d',
+          gold: '#d9a441',
+          neon: '#c7ff3d',
+          violet: '#7c5cff',
+        },
+        animation: {
+          'float-slow': 'float 8s ease-in-out infinite',
+          'pulse-slow': 'pulse 5s cubic-bezier(0.4,0,0.6,1) infinite',
+          'marquee': 'marquee 30s linear infinite',
+        },
+        keyframes: {
+          float: {
+            '0%,100%': { transform: 'translateY(0px)' },
+            '50%': { transform: 'translateY(-12px)' },
+          },
+          marquee: {
+            '0%': { transform: 'translateX(0)' },
+            '100%': { transform: 'translateX(-50%)' },
+          },
+        },
+      }
+    }
+  }
+</script>
+<style>
+  html { scroll-behavior: smooth; }
+  body { background: #0a0a0a; color: #f4f4f5; }
+  .grain::before {
+    content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 1;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='0.35'/></svg>");
+    opacity: 0.06; mix-blend-mode: overlay;
+  }
+  .glow-slay { box-shadow: 0 0 0 1px rgba(229,50,45,0.4), 0 20px 60px -10px rgba(229,50,45,0.45); }
+  .glow-neon { box-shadow: 0 0 0 1px rgba(199,255,61,0.4), 0 20px 60px -10px rgba(199,255,61,0.35); }
+  .text-gradient { background: linear-gradient(120deg, #e5322d, #d9a441 55%, #c7ff3d); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .card-hover { transition: transform .35s cubic-bezier(.2,.8,.2,1), border-color .3s, background .3s; }
+  .card-hover:hover { transform: translateY(-4px); border-color: rgba(229,50,45,0.55); }
+  .dotgrid {
+    background-image: radial-gradient(rgba(255,255,255,0.06) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+  .blurball { filter: blur(80px); border-radius: 9999px; position: absolute; pointer-events: none; }
+  details[open] summary .chev { transform: rotate(45deg); }
+  .chev { transition: transform .25s; }
+
+  /* The Cut — signature diagonal slash used as brand mark */
+  .cut-mark {
+    position: relative; display: inline-block;
+  }
+  .cut-mark::after {
+    content: ''; position: absolute; left: -6%; right: -6%; top: 48%;
+    height: 3px; background: #e5322d; transform: rotate(-14deg);
+    box-shadow: 0 0 12px rgba(229,50,45,0.6);
+  }
+  .logo-tile {
+    position: relative; overflow: hidden;
+  }
+  .logo-tile::after {
+    content: ''; position: absolute; left: -10%; right: -10%; top: 50%;
+    height: 2px; background: #0a0a0a; transform: rotate(-22deg);
+    transform-origin: center;
+  }
+</style>
+</head>
+<body class="grain font-sans antialiased">
+
+<!-- ============= NAV ============= -->
+<header class="fixed top-0 inset-x-0 z-50 backdrop-blur bg-ink/70 border-b border-line">
+  <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+    <a href="#" class="flex items-center gap-2">
+      <span class="logo-tile inline-flex h-8 w-8 items-center justify-center rounded-md bg-slay text-ink font-display font-bold">P</span>
+      <span class="font-display font-bold tracking-tight text-lg">Productslayer</span>
+    </a>
+    <nav class="hidden md:flex items-center gap-8 text-sm text-zinc-300">
+      <a href="#services" class="hover:text-white">Services</a>
+      <a href="#why" class="hover:text-white">Why us</a>
+      <a href="#process" class="hover:text-white">Process</a>
+      <a href="#pricing" class="hover:text-white">Pricing</a>
+      <a href="#faq" class="hover:text-white">FAQ</a>
+    </nav>
+    <a href="#contact" class="inline-flex items-center gap-2 rounded-full bg-neon text-ink px-4 py-2 text-sm font-semibold hover:scale-[1.03] transition">
+      Start a project →
+    </a>
+  </div>
+</header>
+
+<!-- ============= HERO ============= -->
+<section class="relative overflow-hidden pt-40 pb-28">
+  <div class="blurball bg-slay/40 w-[420px] h-[420px] -top-20 -left-20 animate-pulse-slow"></div>
+  <div class="blurball bg-gold/30 w-[460px] h-[460px] top-20 right-[-100px] animate-pulse-slow"></div>
+  <div class="absolute inset-0 dotgrid opacity-50"></div>
+
+  <div class="relative max-w-7xl mx-auto px-6 z-10">
+    <div class="inline-flex items-center gap-2 rounded-full border border-line bg-panel/60 px-3 py-1 text-xs text-zinc-300 mb-6">
+      <span class="h-1.5 w-1.5 rounded-full bg-neon animate-pulse"></span>
+      Now booking India + US launches for Q3
+    </div>
+
+    <h1 class="font-display font-bold text-5xl md:text-7xl leading-[1.02] tracking-tight max-w-5xl">
+      Send a product. <br class="hidden md:block"/>
+      <span class="text-gradient">Get an ad that slays.</span>
+    </h1>
+
+    <p class="mt-6 text-lg md:text-xl text-zinc-400 max-w-2xl">
+      The AI creative studio for local businesses in India and the US. Drop a product photo, a service, or just an idea — we ship realistic product ads, AI video, posters, and Instagram campaigns that look global and convert local.
+    </p>
+
+    <p class="mt-4 text-sm uppercase tracking-[0.25em] text-zinc-500">Slay the scroll · Layer the brand</p>
+
+    <div class="mt-10 flex flex-wrap gap-4">
+      <a href="#contact" class="rounded-full bg-slay text-white px-6 py-3 font-semibold glow-slay hover:scale-[1.03] transition">
+        Send a product → get a slay
+      </a>
+      <a href="#services" class="rounded-full border border-line bg-panel px-6 py-3 font-semibold text-zinc-200 hover:border-white/30 transition">
+        See what we ship →
+      </a>
+    </div>
+
+    <!-- proof stats -->
+    <div class="mt-16 grid grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl">
+      <div>
+        <div class="font-display text-3xl md:text-4xl font-bold text-neon">48h</div>
+        <div class="text-sm text-zinc-400 mt-1">From brief to first ads</div>
+      </div>
+      <div>
+        <div class="font-display text-3xl md:text-4xl font-bold text-neon">100+</div>
+        <div class="text-sm text-zinc-400 mt-1">Ad assets shipped per month</div>
+      </div>
+      <div>
+        <div class="font-display text-3xl md:text-4xl font-bold text-neon">2</div>
+        <div class="text-sm text-zinc-400 mt-1">Markets served — India + USA</div>
+      </div>
+      <div>
+        <div class="font-display text-3xl md:text-4xl font-bold text-neon">1/10</div>
+        <div class="text-sm text-zinc-400 mt-1">The cost of a traditional shoot</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============= LOGO STRIP ============= -->
+<section class="border-y border-line bg-panel/40 py-8 overflow-hidden">
+  <div class="max-w-7xl mx-auto px-6 mb-4">
+    <p class="text-xs uppercase tracking-[0.2em] text-zinc-500">Built for local heroes — across</p>
+  </div>
+  <div class="relative">
+    <div class="flex gap-12 animate-marquee whitespace-nowrap text-zinc-400 font-display font-semibold text-xl px-6">
+      <span>Restaurants</span><span class="text-slay">/</span><span>Fashion Labels</span><span class="text-slay">/</span><span>Cafés</span><span class="text-slay">/</span><span>Salons</span><span class="text-slay">/</span><span>Studios</span><span class="text-slay">/</span><span>Beauty Brands</span><span class="text-slay">/</span><span>Food Brands</span><span class="text-slay">/</span><span>Wellness</span><span class="text-slay">/</span><span>Artists & Creators</span><span class="text-slay">/</span><span>Service Providers</span><span class="text-slay">/</span>
+      <span>Restaurants</span><span class="text-slay">/</span><span>Fashion Labels</span><span class="text-slay">/</span><span>Cafés</span><span class="text-slay">/</span><span>Salons</span><span class="text-slay">/</span><span>Studios</span><span class="text-slay">/</span><span>Beauty Brands</span><span class="text-slay">/</span><span>Food Brands</span><span class="text-slay">/</span><span>Wellness</span><span class="text-slay">/</span><span>Artists & Creators</span><span class="text-slay">/</span><span>Service Providers</span><span class="text-slay">/</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============= SERVICES ============= -->
+<section id="services" class="py-28 relative">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="max-w-2xl">
+      <p class="text-sm uppercase tracking-[0.2em] text-slay font-semibold">What we ship</p>
+      <h2 class="font-display font-bold text-4xl md:text-5xl mt-3 tracking-tight">Five weapons. <span class="text-gradient">One mission: more customers.</span></h2>
+      <p class="mt-4 text-zinc-400 text-lg">Productized services with clear scope, clear price, clear outcome. Send the product — we handle the rest.</p>
+    </div>
+
+    <div class="mt-14 grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+
+      <!-- Realistic Product Ads — flagship -->
+      <div class="card-hover rounded-2xl border border-slay/40 bg-panel p-7 relative">
+        <span class="absolute top-5 right-5 text-[10px] uppercase tracking-[0.2em] text-slay font-bold">Flagship</span>
+        <div class="h-10 w-10 rounded-lg bg-slay/15 text-slay flex items-center justify-center mb-5 font-display font-bold text-xl">01</div>
+        <h3 class="font-display text-xl font-bold">Realistic Product Ads</h3>
+        <p class="mt-2 text-zinc-400 text-sm">AI product photography that competes with a $20K studio shoot. Send a product photo — get a campaign-ready hero shot, lifestyle scenes, and cutdowns in 48 hours.</p>
+      </div>
+
+      <div class="card-hover rounded-2xl border border-line bg-panel p-7">
+        <div class="h-10 w-10 rounded-lg bg-violet/15 text-violet flex items-center justify-center mb-5 font-display font-bold text-xl">02</div>
+        <h3 class="font-display text-xl font-bold">AI Video Ads</h3>
+        <p class="mt-2 text-zinc-400 text-sm">Short-form brand films, product launches, reels, and ad hooks — drafted by AI, finished by editors. Music-video pacing, no cliché stock.</p>
+      </div>
+
+      <div class="card-hover rounded-2xl border border-line bg-panel p-7">
+        <div class="h-10 w-10 rounded-lg bg-gold/15 text-gold flex items-center justify-center mb-5 font-display font-bold text-xl">03</div>
+        <h3 class="font-display text-xl font-bold">Poster & Print Creatives</h3>
+        <p class="mt-2 text-zinc-400 text-sm">Launch posters, hoardings, menu cards, packaging, in-store collateral. Editorial-grade type, brand-locked palette, print-ready files.</p>
+      </div>
+
+      <div class="card-hover rounded-2xl border border-line bg-panel p-7">
+        <div class="h-10 w-10 rounded-lg bg-neon/15 text-neon flex items-center justify-center mb-5 font-display font-bold text-xl">04</div>
+        <h3 class="font-display text-xl font-bold">Instagram Campaigns</h3>
+        <p class="mt-2 text-zinc-400 text-sm">Content systems, hook libraries, reel scripts and a weekly post plan. Engineered for the algorithm, written in your voice.</p>
+      </div>
+
+      <div class="card-hover rounded-2xl border border-line bg-panel p-7">
+        <div class="h-10 w-10 rounded-lg bg-slay/15 text-slay flex items-center justify-center mb-5 font-display font-bold text-xl">05</div>
+        <h3 class="font-display text-xl font-bold">Performance Ads</h3>
+        <p class="mt-2 text-zinc-400 text-sm">Meta + Google ad creatives generated and tested at AI speed. Lower CPM, higher ROAS, weekly readouts in plain English.</p>
+      </div>
+
+      <div class="card-hover rounded-2xl border border-line bg-panel p-7">
+        <div class="h-10 w-10 rounded-lg bg-violet/15 text-violet flex items-center justify-center mb-5 font-display font-bold text-xl">06</div>
+        <h3 class="font-display text-xl font-bold">Brand Strategy Sprint</h3>
+        <p class="mt-2 text-zinc-400 text-sm">Positioning, voice, palette, type, hashtag stacks and a 90-day calendar — locked in 5 days. The brief everyone else charges ₹2L / $5K for.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============= WHY US ============= -->
+<section id="why" class="py-28 bg-panel/40 border-y border-line">
+  <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-16">
+    <div>
+      <p class="text-sm uppercase tracking-[0.2em] text-neon font-semibold">Why Productslayer</p>
+      <h2 class="font-display font-bold text-4xl md:text-5xl mt-3 tracking-tight">Local brands lose to global ones in one place. <span class="text-gradient">The ad.</span></h2>
+      <p class="mt-5 text-zinc-400 text-lg">Most agencies bill by the deliverable and ship one campaign a quarter. We use an AI-native pipeline to compress production so a Pune café or a Brooklyn baker can compete with a global brand — at local-business pricing.</p>
+    </div>
+
+    <div class="space-y-4">
+      <div class="rounded-2xl border border-line bg-ink p-6">
+        <h3 class="font-display font-bold text-lg flex items-center gap-2"><span class="text-slay">▸</span> Send a product, not a brief</h3>
+        <p class="text-zinc-400 text-sm mt-2">No 12-page creative briefs. A photo, three lines about the business, done. The studio handles the rest.</p>
+      </div>
+      <div class="rounded-2xl border border-line bg-ink p-6">
+        <h3 class="font-display font-bold text-lg flex items-center gap-2"><span class="text-neon">▸</span> Studio-grade output in 48 hours</h3>
+        <p class="text-zinc-400 text-sm mt-2">Realistic product photography that rivals a $20K shoot — without the shoot. Brand films that look like a launch, not a Canva template.</p>
+      </div>
+      <div class="rounded-2xl border border-line bg-ink p-6">
+        <h3 class="font-display font-bold text-lg flex items-center gap-2"><span class="text-gold">▸</span> A campaign, not a deliverable</h3>
+        <p class="text-zinc-400 text-sm mt-2">Every project ships as a system: hero ad, reel, poster, Instagram plan, hook library. You get a launch, not a file.</p>
+      </div>
+      <div class="rounded-2xl border border-line bg-ink p-6">
+        <h3 class="font-display font-bold text-lg flex items-center gap-2"><span class="text-violet">▸</span> Bi-coastal taste, one team</h3>
+        <p class="text-zinc-400 text-sm mt-2">Built by people who read both Indian local and US small-business — so the work converts in both markets without being translated.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============= PROCESS ============= -->
+<section id="process" class="py-28">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="max-w-2xl">
+      <p class="text-sm uppercase tracking-[0.2em] text-violet font-semibold">How we work</p>
+      <h2 class="font-display font-bold text-4xl md:text-5xl mt-3 tracking-tight">From product photo to first ad in <span class="text-gradient">48 hours.</span></h2>
+    </div>
+
+    <ol class="mt-14 grid md:grid-cols-2 lg:grid-cols-5 gap-4">
+      <li class="rounded-2xl border border-line bg-panel p-6 card-hover">
+        <div class="text-slay font-display text-2xl font-bold">01</div>
+        <h4 class="font-display font-bold mt-2">Send</h4>
+        <p class="text-zinc-400 text-sm mt-2">Drop a product photo and three lines about the business. No brief required.</p>
+      </li>
+      <li class="rounded-2xl border border-line bg-panel p-6 card-hover">
+        <div class="text-slay font-display text-2xl font-bold">02</div>
+        <h4 class="font-display font-bold mt-2">Strategize</h4>
+        <p class="text-zinc-400 text-sm mt-2">Voice, pillars, hooks, and a 90-day calendar — locked in 5 days.</p>
+      </li>
+      <li class="rounded-2xl border border-line bg-panel p-6 card-hover">
+        <div class="text-slay font-display text-2xl font-bold">03</div>
+        <h4 class="font-display font-bold mt-2">Produce</h4>
+        <p class="text-zinc-400 text-sm mt-2">AI-drafted, human-edited. Product ads, video, posters, captions, thumbnails.</p>
+      </li>
+      <li class="rounded-2xl border border-line bg-panel p-6 card-hover">
+        <div class="text-slay font-display text-2xl font-bold">04</div>
+        <h4 class="font-display font-bold mt-2">Distribute</h4>
+        <p class="text-zinc-400 text-sm mt-2">Shipped to Instagram, YouTube Shorts, TikTok, Meta + Google ads, and print.</p>
+      </li>
+      <li class="rounded-2xl border border-line bg-panel p-6 card-hover">
+        <div class="text-slay font-display text-2xl font-bold">05</div>
+        <h4 class="font-display font-bold mt-2">Optimize</h4>
+        <p class="text-zinc-400 text-sm mt-2">Weekly review. Double down on winners. Kill what doesn't slay.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============= PRICING ============= -->
+<section id="pricing" class="py-28 bg-panel/40 border-y border-line">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="max-w-2xl">
+      <p class="text-sm uppercase tracking-[0.2em] text-slay font-semibold">Pricing</p>
+      <h2 class="font-display font-bold text-4xl md:text-5xl mt-3 tracking-tight">Built for local margins. <span class="text-gradient">No agency tax.</span></h2>
+      <p class="mt-4 text-zinc-400 text-lg">Pick a plan. Cancel anytime after month 2. First audit is on us.</p>
+    </div>
+
+    <div class="mt-14 grid md:grid-cols-3 gap-5">
+      <!-- Starter -->
+      <div class="rounded-2xl border border-line bg-ink p-7 flex flex-col">
+        <div class="text-xs uppercase tracking-[0.2em] text-zinc-400">Starter</div>
+        <div class="mt-3 flex items-baseline gap-2">
+          <span class="font-display text-4xl font-bold">₹15k</span>
+          <span class="text-zinc-500 text-sm">/ $199 · month</span>
+        </div>
+        <p class="text-zinc-400 text-sm mt-3">For the solo owner who needs to show up online — fast.</p>
+        <ul class="mt-6 space-y-2 text-sm text-zinc-300">
+          <li>✓ 4 realistic product ads / month</li>
+          <li>✓ 8 reels / Shorts per month</li>
+          <li>✓ 1 strategy call</li>
+          <li>✓ Captions + hashtags + scheduling</li>
+        </ul>
+        <a href="#contact" class="mt-8 rounded-full border border-line py-3 text-center font-semibold hover:border-white/30">Start small →</a>
+      </div>
+
+      <!-- Growth -->
+      <div class="rounded-2xl border border-slay/50 bg-ink p-7 flex flex-col relative glow-slay">
+        <span class="absolute -top-3 left-7 bg-slay text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Most picked</span>
+        <div class="text-xs uppercase tracking-[0.2em] text-slay">Growth</div>
+        <div class="mt-3 flex items-baseline gap-2">
+          <span class="font-display text-4xl font-bold">₹35k</span>
+          <span class="text-zinc-500 text-sm">/ $449 · month</span>
+        </div>
+        <p class="text-zinc-400 text-sm mt-3">For the local brand ready to scale footfalls, bookings, and DMs.</p>
+        <ul class="mt-6 space-y-2 text-sm text-zinc-300">
+          <li>✓ 12 realistic product ads / month</li>
+          <li>✓ 16 reels + 2 long-form videos</li>
+          <li>✓ Poster + print creatives included</li>
+          <li>✓ Meta + Google ad creatives</li>
+          <li>✓ Bi-weekly strategy call</li>
+        </ul>
+        <a href="#contact" class="mt-8 rounded-full bg-slay text-white py-3 text-center font-semibold hover:scale-[1.02] transition">Pick Growth →</a>
+      </div>
+
+      <!-- Dominate -->
+      <div class="rounded-2xl border border-line bg-ink p-7 flex flex-col">
+        <div class="text-xs uppercase tracking-[0.2em] text-zinc-400">Dominate</div>
+        <div class="mt-3 flex items-baseline gap-2">
+          <span class="font-display text-4xl font-bold">₹75k</span>
+          <span class="text-zinc-500 text-sm">/ $999 · month</span>
+        </div>
+        <p class="text-zinc-400 text-sm mt-3">For the brand that wants to own its city, category, and feed.</p>
+        <ul class="mt-6 space-y-2 text-sm text-zinc-300">
+          <li>✓ Unlimited product ads + video pipeline</li>
+          <li>✓ Dedicated strategist + editor</li>
+          <li>✓ Paid ads management (Meta + Google)</li>
+          <li>✓ Brand strategy sprint included</li>
+          <li>✓ Influencer + UGC sourcing</li>
+        </ul>
+        <a href="#contact" class="mt-8 rounded-full border border-line py-3 text-center font-semibold hover:border-white/30">Go all-in →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============= WORK / CASE STUDY PLACEHOLDERS ============= -->
+<section id="work" class="py-28">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="flex flex-wrap items-end justify-between gap-6">
+      <div class="max-w-2xl">
+        <p class="text-sm uppercase tracking-[0.2em] text-neon font-semibold">Recent slays</p>
+        <h2 class="font-display font-bold text-4xl md:text-5xl mt-3 tracking-tight">Numbers that <span class="text-gradient">made owners smile.</span></h2>
+      </div>
+      <a href="#contact" class="text-sm text-zinc-300 hover:text-white">All case studies →</a>
+    </div>
+
+    <div class="mt-14 grid md:grid-cols-3 gap-5">
+      <article class="rounded-2xl border border-line bg-panel overflow-hidden card-hover">
+        <div class="aspect-[4/5] bg-gradient-to-br from-slay/30 via-gold/20 to-ink flex items-end p-6">
+          <div class="text-xs uppercase tracking-[0.2em] text-zinc-300">Café · Bengaluru</div>
+        </div>
+        <div class="p-6">
+          <div class="font-display text-2xl font-bold text-neon">+312%</div>
+          <p class="text-sm text-zinc-400 mt-1">Weekend footfall in 60 days via product reels + GBP posts.</p>
+        </div>
+      </article>
+
+      <article class="rounded-2xl border border-line bg-panel overflow-hidden card-hover">
+        <div class="aspect-[4/5] bg-gradient-to-br from-gold/30 via-neon/10 to-ink flex items-end p-6">
+          <div class="text-xs uppercase tracking-[0.2em] text-zinc-300">Streetwear · Brooklyn</div>
+        </div>
+        <div class="p-6">
+          <div class="font-display text-2xl font-bold text-neon">$0.42 / click</div>
+          <p class="text-sm text-zinc-400 mt-1">Meta CPC with AI product ads vs. $1.80 with stock photography.</p>
+        </div>
+      </article>
+
+      <article class="rounded-2xl border border-line bg-panel overflow-hidden card-hover">
+        <div class="aspect-[4/5] bg-gradient-to-br from-neon/20 via-slay/20 to-ink flex items-end p-6">
+          <div class="text-xs uppercase tracking-[0.2em] text-zinc-300">Salon Chain · Pune</div>
+        </div>
+        <div class="p-6">
+          <div class="font-display text-2xl font-bold text-neon">2.1M views</div>
+          <p class="text-sm text-zinc-400 mt-1">Single founder-story reel, 90% local audience.</p>
+        </div>
+      </article>
+    </div>
+
+    <p class="mt-6 text-xs text-zinc-500">Placeholder case studies — swap in your own as you close deals.</p>
+  </div>
+</section>
+
+<!-- ============= TESTIMONIAL ============= -->
+<section class="py-20 bg-panel/40 border-y border-line">
+  <div class="max-w-4xl mx-auto px-6 text-center">
+    <p class="font-display text-2xl md:text-3xl leading-snug">
+      "They shipped more ads in our first month than our previous agency did in a year. The phone hasn't stopped."
+    </p>
+    <div class="mt-6 text-sm text-zinc-400">— Owner, multi-location café · Bengaluru</div>
+  </div>
+</section>
+
+<!-- ============= FAQ ============= -->
+<section id="faq" class="py-28">
+  <div class="max-w-4xl mx-auto px-6">
+    <p class="text-sm uppercase tracking-[0.2em] text-slay font-semibold">FAQ</p>
+    <h2 class="font-display font-bold text-4xl md:text-5xl mt-3 tracking-tight">Quick answers, no fluff.</h2>
+
+    <div class="mt-12 divide-y divide-line border-y border-line">
+      <details class="group py-5">
+        <summary class="flex items-center justify-between cursor-pointer list-none">
+          <span class="font-display font-semibold text-lg">Do you do real product photography or just AI edits?</span>
+          <span class="chev text-2xl text-zinc-400">+</span>
+        </summary>
+        <p class="mt-3 text-zinc-400">Both. The flagship Realistic Product Ads service is AI-generated photography that rivals a studio shoot — you send a basic product photo, we ship campaign-ready hero shots and lifestyle scenes. For Growth and Dominate plans we also shoot on location monthly for B-roll and founder pieces.</p>
+      </details>
+
+      <details class="group py-5">
+        <summary class="flex items-center justify-between cursor-pointer list-none">
+          <span class="font-display font-semibold text-lg">What's the contract length?</span>
+          <span class="chev text-2xl text-zinc-400">+</span>
+        </summary>
+        <p class="mt-3 text-zinc-400">A 60-day starter commitment, then month-to-month. You shouldn't have to sign a year to find out if we're good.</p>
+      </details>
+
+      <details class="group py-5">
+        <summary class="flex items-center justify-between cursor-pointer list-none">
+          <span class="font-display font-semibold text-lg">Will it really look like our brand?</span>
+          <span class="chev text-2xl text-zinc-400">+</span>
+        </summary>
+        <p class="mt-3 text-zinc-400">Yes. Voice, palette, type, and motion are locked in the Strategy Sprint. AI is the engine; the brand stays yours. Every deliverable carries the editorial layer that makes a local business look like a global one.</p>
+      </details>
+
+      <details class="group py-5">
+        <summary class="flex items-center justify-between cursor-pointer list-none">
+          <span class="font-display font-semibold text-lg">Do you handle ad spend?</span>
+          <span class="chev text-2xl text-zinc-400">+</span>
+        </summary>
+        <p class="mt-3 text-zinc-400">On Growth and Dominate, yes — Meta + Google. Ad spend is billed by you directly to the platforms; we manage and report in plain English, weekly.</p>
+      </details>
+
+      <details class="group py-5">
+        <summary class="flex items-center justify-between cursor-pointer list-none">
+          <span class="font-display font-semibold text-lg">Which markets do you serve?</span>
+          <span class="chev text-2xl text-zinc-400">+</span>
+        </summary>
+        <p class="mt-3 text-zinc-400">India and the United States, end-to-end remotely. On-location shoots in Bengaluru, Pune, Mumbai, Hyderabad, NYC, LA and Austin. Other cities: add a small travel surcharge or we ship the camera kit and direct remotely.</p>
+      </details>
+
+      <details class="group py-5">
+        <summary class="flex items-center justify-between cursor-pointer list-none">
+          <span class="font-display font-semibold text-lg">What if I just have an idea — no product yet?</span>
+          <span class="chev text-2xl text-zinc-400">+</span>
+        </summary>
+        <p class="mt-3 text-zinc-400">Even better. The Brand Strategy Sprint is built for exactly that: 5 days to lock positioning, voice, palette, and a launch plan — before a single ad is made.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============= CONTACT / FINAL CTA ============= -->
+<section id="contact" class="relative py-28 overflow-hidden">
+  <div class="blurball bg-slay/40 w-[500px] h-[500px] -bottom-40 -left-20"></div>
+  <div class="blurball bg-gold/30 w-[500px] h-[500px] -top-40 right-0"></div>
+
+  <div class="relative max-w-5xl mx-auto px-6 z-10">
+    <div class="rounded-3xl border border-line bg-panel p-8 md:p-14 text-center">
+      <p class="text-sm uppercase tracking-[0.2em] text-neon font-semibold">Free 15-minute audit</p>
+      <h2 class="font-display font-bold text-4xl md:text-6xl mt-3 tracking-tight">
+        Send a product. <br/><span class="text-gradient">Get a slay.</span>
+      </h2>
+      <p class="mt-5 text-zinc-400 text-lg max-w-2xl mx-auto">Drop your business in the form. In 48 hours we'll come back with a content audit, three hook ideas, and one ad we'd ship for you — free, no deck attached.</p>
+
+      <form class="mt-10 grid sm:grid-cols-2 gap-3 max-w-xl mx-auto" onsubmit="event.preventDefault(); this.querySelector('button').innerText='Sent — we\\'ll be in touch ✓'; this.querySelector('button').classList.add('bg-neon','text-ink');">
+        <input required type="text" placeholder="Your business name" class="rounded-full bg-ink border border-line px-5 py-3 text-sm placeholder:text-zinc-500 focus:border-slay outline-none" />
+        <input required type="email" placeholder="Email or WhatsApp" class="rounded-full bg-ink border border-line px-5 py-3 text-sm placeholder:text-zinc-500 focus:border-slay outline-none" />
+        <button type="submit" class="sm:col-span-2 rounded-full bg-slay text-white px-6 py-3 font-semibold glow-slay hover:scale-[1.02] transition">
+          Send a product → get a slay
+        </button>
+      </form>
+
+      <div class="mt-8 text-sm text-zinc-500">Or DM us on <a class="text-zinc-200 underline underline-offset-4 hover:text-white" href="#">Instagram</a> · <a class="text-zinc-200 underline underline-offset-4 hover:text-white" href="#">WhatsApp</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============= FOOTER ============= -->
+<footer class="border-t border-line py-12">
+  <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-6">
+    <div class="flex items-center gap-2">
+      <span class="logo-tile inline-flex h-8 w-8 items-center justify-center rounded-md bg-slay text-ink font-display font-bold">P</span>
+      <span class="font-display font-bold text-lg">Productslayer</span>
+    </div>
+    <div class="text-sm text-zinc-500">© <span id="year"></span> Productslayer · Slayed in India + USA.</div>
+    <div class="flex gap-5 text-sm text-zinc-400">
+      <a href="#" class="hover:text-white">Instagram</a>
+      <a href="#" class="hover:text-white">YouTube</a>
+      <a href="#" class="hover:text-white">LinkedIn</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
